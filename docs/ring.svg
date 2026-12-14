@@ -1,27 +1,55 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1080" height="275" viewBox="0 0 1080 275" role="img" aria-labelledby="title desc">
-  <title id="title">Presence · Four states on a 16-pixel ring</title>
-  <desc id="desc">One steady pixel at idle, a pitch-responsive band while listening, a rotating arc while thinking and a pulsing ring while acting.</desc>
+  <title id="title">Presence · Four states on a 16-LED ring</title>
+  <desc id="desc">Idle lights one blue LED. Listening holds all 16 LEDs steady blue. Thinking rotates a four-LED arc every 1.5 seconds. Acting pulses once a second.</desc>
   <style>
     text { font: 500 23px -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif; fill: #e4eaf7; text-anchor: middle; }
+    /* LED index 0 is at the top. Opacity is the output blue value divided by 80. */
     @keyframes turn { to { transform: rotate(360deg); } }
-    @keyframes breathe { 0%, 100% { opacity: .49; } 50% { opacity: 1; } }
-    @keyframes pitch {
-      0% { transform: rotate(45deg); animation-timing-function: steps(4); }
-      28% { transform: rotate(135deg); animation-timing-function: steps(2); }
-      48% { transform: rotate(90deg); animation-timing-function: steps(6); }
-      79% { transform: rotate(225deg); animation-timing-function: steps(8); }
-      100% { transform: rotate(45deg); }
+    /* One complete cycle sampled from renderActing() at each brightness change. */
+    @keyframes pulse {
+      0%, 49.1% { opacity: .65; }
+      1%, 48.1% { opacity: .6625; }
+      2%, 47% { opacity: .675; }
+      3.1%, 46% { opacity: .6875; }
+      4.1%, 45% { opacity: .7; }
+      5.1%, 43.9% { opacity: .7125; }
+      6.2%, 42.8% { opacity: .725; }
+      7.3%, 41.7% { opacity: .7375; }
+      8.4%, 40.5% { opacity: .75; }
+      9.6%, 39.3% { opacity: .7625; }
+      10.8%, 38% { opacity: .775; }
+      12.1%, 36.6% { opacity: .7875; }
+      13.5%, 35% { opacity: .8; }
+      15.1%, 33.1% { opacity: .8125; }
+      17%, 30.7% { opacity: .825; }
+      19.4%, 25.1% { opacity: .8375; }
+      25% { opacity: .85; }
+      50.1%, 99.1% { opacity: .6375; }
+      51%, 98.1% { opacity: .625; }
+      52%, 97% { opacity: .6125; }
+      53.1%, 96% { opacity: .6; }
+      54.1%, 95% { opacity: .5875; }
+      55.1%, 93.9% { opacity: .575; }
+      56.2%, 92.8% { opacity: .5625; }
+      57.3%, 91.7% { opacity: .55; }
+      58.4%, 90.5% { opacity: .5375; }
+      59.6%, 89.3% { opacity: .525; }
+      60.8%, 88% { opacity: .5125; }
+      62.1%, 86.6% { opacity: .5; }
+      63.5%, 85% { opacity: .4875; }
+      65.1%, 83.1% { opacity: .475; }
+      67%, 80.7% { opacity: .4625; }
+      69.4% { opacity: .45; }
     }
     @media (prefers-reduced-motion: no-preference) {
       .thinking { animation: turn 1.5s steps(16, end) infinite; }
-      .acting { animation: breathe 1s ease-in-out infinite; }
-      .band { animation: pitch 3.6s ease-in-out infinite; }
+      .acting { animation: pulse 1s steps(1, end) infinite; }
     }
   </style>
   <defs>
     <radialGradient id="light">
-      <stop stop-color="#e7faff"/><stop offset=".13" stop-color="#a5d4ff"/>
-      <stop offset=".20" stop-color="#4484ff"/><stop offset=".25" stop-color="#1251ff"/>
+      <stop stop-color="#d6edff"/><stop offset=".13" stop-color="#89bdff"/>
+      <stop offset=".20" stop-color="#3180ff"/><stop offset=".25" stop-color="#1251ff"/>
       <stop offset=".27" stop-color="#003aff" stop-opacity=".66"/>
       <stop offset=".56" stop-color="#003aff" stop-opacity=".16"/>
       <stop offset="1" stop-color="#003aff" stop-opacity="0"/>
@@ -29,9 +57,9 @@
     <circle id="pixel" cy="-68" r="28" fill="url(#light)"/>
     <g id="arc">
       <use xlink:href="#pixel"/>
-      <use xlink:href="#pixel" transform="rotate(22.5)"/>
-      <use xlink:href="#pixel" transform="rotate(45)"/>
-      <use xlink:href="#pixel" transform="rotate(67.5)"/>
+      <use xlink:href="#pixel" transform="rotate(-22.5)"/>
+      <use xlink:href="#pixel" transform="rotate(-45)"/>
+      <use xlink:href="#pixel" transform="rotate(-67.5)"/>
     </g>
     <g id="ring">
       <use xlink:href="#arc"/>
@@ -41,33 +69,28 @@
     </g>
     <g id="off">
       <circle r="68" fill="none" stroke="#151f32" stroke-width="23"/>
-      <circle r="68" fill="none" stroke="#34405a" stroke-width="13" stroke-dasharray=".01 26.69354" stroke-linecap="round"/>
+      <circle r="68" fill="none" stroke="#283451" stroke-width="13" stroke-dasharray=".01 26.69354" stroke-linecap="round"/>
     </g>
   </defs>
   <rect width="1080" height="275" rx="16" fill="#090e1a"/>
   <g transform="translate(135 117)">
     <use xlink:href="#off"/>
-    <use xlink:href="#pixel"/>
+    <use xlink:href="#pixel" opacity=".5"/>
     <text y="117">Idle</text>
   </g>
   <g transform="translate(405 117)">
     <use xlink:href="#off"/>
-    <use xlink:href="#ring" opacity=".43"/>
-    <g class="band">
-      <use xlink:href="#pixel" transform="rotate(-22.5)" opacity=".55"/>
-      <use xlink:href="#pixel"/>
-      <use xlink:href="#pixel" transform="rotate(22.5)" opacity=".55"/>
-    </g>
+    <use class="listening" xlink:href="#ring" opacity=".75"/>
     <text y="117">Listening</text>
   </g>
   <g transform="translate(675 117)">
     <use xlink:href="#off"/>
-    <g class="thinking"><use xlink:href="#arc"/></g>
+    <g class="thinking" opacity=".75"><use xlink:href="#arc"/></g>
     <text y="117">Thinking</text>
   </g>
   <g transform="translate(945 117)">
     <use xlink:href="#off"/>
-    <g class="acting"><use xlink:href="#ring"/></g>
+    <g class="acting" opacity=".65"><use xlink:href="#ring"/></g>
     <text y="117">Acting</text>
   </g>
 </svg>
