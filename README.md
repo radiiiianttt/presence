@@ -18,15 +18,22 @@ The rotating arc means a turn is open with no tracked tool running. A pulse sign
 
 ## Try it
 
+Start with the [parts, wiring and first power-on check](firmware/README.md). The reference build uses an ESP32-S3, a 16-pixel RGB NeoPixel ring and a separate 5 V supply. Check for one blue pixel, then [test all four states](firmware/README.md#test-all-four-states) before connecting Codex.
+
 - **With Codex** · Use the [voice ring](firmware/voice_ring/voice_ring.ino) for tool activity and optional voice feedback, or the [serial ring](firmware/serial_ring/serial_ring.ino) for states alone.
 - **Without Codex** · Send state names from Arduino Serial Monitor, or run the [button demo](firmware/button_demo/button_demo.ino) for a simulated ten-second cycle.
 - **Without hardware** · Run `python3 -B -m unittest discover -s tests` on macOS to check the event logic.
 
-[Hardware, wiring and setup](firmware/README.md) · [State machine](STATE_MACHINE.md) · [MIT license](LICENSE)
+[Mac and Codex setup](firmware/README.md#connect-codex-on-macos) · [State machine](STATE_MACHINE.md) · [MIT license](LICENSE)
+
+## Verification
+
+- **Compilation** · All 20 builds passed across five sketches, two flash sizes (8 MB and 16 MB) and two serial connections (native USB and UART).
+- **Software simulation** · LED, button and voice checks passed. One virtual serial test missed the return to Thinking after a tool call. All 24 follow-up turns showed the expected sequence.
+- **Bench testing** · The original prototype responded to live Codex turns, tool calls and changes in voice pitch and volume.
+- **Independent physical reproduction** · Pending. No independent build of the documented reference circuit has been verified.
 
 ## Research status
-
-**Implemented and bench-tested.** A physical ring responded to live Codex turns, tool calls and changes in voice pitch and level.
 
 **Untested hypothesis.** People can identify the states without learning a legend.
 
