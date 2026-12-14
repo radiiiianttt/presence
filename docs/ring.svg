@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1080" height="275" viewBox="0 0 1080 275" role="img" aria-labelledby="title desc">
+  <title id="title">Presence · Four states on a 16-pixel ring</title>
+  <desc id="desc">One steady pixel at idle, a pitch-responsive band while listening, a rotating arc while thinking and a pulsing ring while acting.</desc>
+  <style>
+    text { font: 500 23px -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif; fill: #e4eaf7; text-anchor: middle; }
+    @keyframes turn { to { transform: rotate(360deg); } }
+    @keyframes breathe { 0%, 100% { opacity: .49; } 50% { opacity: 1; } }
+    @keyframes pitch {
+      0% { transform: rotate(45deg); animation-timing-function: steps(4); }
+      28% { transform: rotate(135deg); animation-timing-function: steps(2); }
+      48% { transform: rotate(90deg); animation-timing-function: steps(6); }
+      79% { transform: rotate(225deg); animation-timing-function: steps(8); }
+      100% { transform: rotate(45deg); }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .thinking { animation: turn 1.5s steps(16, end) infinite; }
+      .acting { animation: breathe 1s ease-in-out infinite; }
+      .band { animation: pitch 3.6s ease-in-out infinite; }
+    }
+  </style>
+  <defs>
+    <radialGradient id="light">
+      <stop stop-color="#e7faff"/><stop offset=".13" stop-color="#a5d4ff"/>
+      <stop offset=".20" stop-color="#4484ff"/><stop offset=".25" stop-color="#1251ff"/>
+      <stop offset=".27" stop-color="#003aff" stop-opacity=".66"/>
+      <stop offset=".56" stop-color="#003aff" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#003aff" stop-opacity="0"/>
+    </radialGradient>
+    <circle id="pixel" cy="-68" r="28" fill="url(#light)"/>
+    <g id="arc">
+      <use xlink:href="#pixel"/>
+      <use xlink:href="#pixel" transform="rotate(22.5)"/>
+      <use xlink:href="#pixel" transform="rotate(45)"/>
+      <use xlink:href="#pixel" transform="rotate(67.5)"/>
+    </g>
+    <g id="ring">
+      <use xlink:href="#arc"/>
+      <use xlink:href="#arc" transform="rotate(90)"/>
+      <use xlink:href="#arc" transform="rotate(180)"/>
+      <use xlink:href="#arc" transform="rotate(270)"/>
+    </g>
+    <g id="off">
+      <circle r="68" fill="none" stroke="#151f32" stroke-width="23"/>
+      <circle r="68" fill="none" stroke="#34405a" stroke-width="13" stroke-dasharray=".01 26.69354" stroke-linecap="round"/>
+    </g>
+  </defs>
+  <rect width="1080" height="275" rx="16" fill="#090e1a"/>
+  <g transform="translate(135 117)">
+    <use xlink:href="#off"/>
+    <use xlink:href="#pixel"/>
+    <text y="117">Idle</text>
+  </g>
+  <g transform="translate(405 117)">
+    <use xlink:href="#off"/>
+    <use xlink:href="#ring" opacity=".43"/>
+    <g class="band">
+      <use xlink:href="#pixel" transform="rotate(-22.5)" opacity=".55"/>
+      <use xlink:href="#pixel"/>
+      <use xlink:href="#pixel" transform="rotate(22.5)" opacity=".55"/>
+    </g>
+    <text y="117">Listening</text>
+  </g>
+  <g transform="translate(675 117)">
+    <use xlink:href="#off"/>
+    <g class="thinking"><use xlink:href="#arc"/></g>
+    <text y="117">Thinking</text>
+  </g>
+  <g transform="translate(945 117)">
+    <use xlink:href="#off"/>
+    <g class="acting"><use xlink:href="#ring"/></g>
+    <text y="117">Acting</text>
+  </g>
+</svg>

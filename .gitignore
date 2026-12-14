@@ -1,0 +1,12 @@
+# Generated locally for this checkout and device
+/.codex/
+/presence_codex/port.local
+.env
+.env.*
+.DS_Store
+__pycache__/
+*.py[cod]
+build/
+*.bin
+*.elf
+*.map
